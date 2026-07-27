@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect AI | Smart Campus Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">🎓</div>
+            CampusConnect AI
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features" class="nav-link">Features</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><button id="themeToggle" class="theme-toggle">🌙</button></li>
+            <li><a href="login.html" class="btn btn-outline">Login</a></li>
+            <li><a href="register.html" class="btn btn-primary">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header style="padding: 5rem 2rem; text-align: center; max-width: 900px; margin: 0 auto;">
+        <span style="background: var(--primary-light); color: var(--primary); padding: 0.5rem 1.25rem; border-radius: 30px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+            🤖 AI-Powered College Workspace
+        </span>
+        <h1 style="font-size: 3.25rem; font-weight: 800; margin: 1.5rem 0 1rem; line-height: 1.2; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Your Entire Academic Life, Seamlessly Connected.
+        </h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2.5rem; line-height: 1.6;">
+            Track attendance with smart predictions, access subject notes, manage assignments, view your personalized timetable, and boost your GPA with integrated Gemini AI study tools.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="register.html" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">🚀 Launch Dashboard</a>
+            <a href="login.html" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;">Sign In</a>
+        </div>
+    </header>
+
+    <!-- Feature Grid -->
+    <section id="features" style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+        <h2 style="text-align: center; font-size: 2.25rem; font-weight: 800; margin-bottom: 3rem;">
+            Designed for Modern College Students
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div class="card" style="text-align: left;">
+                <div class="stat-icon" style="margin-bottom: 1rem;">📊</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Smart Attendance Tracker</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                    Never drop below 75% attendance again. Get instant warning notifications and calculated class target forecasts.
+                </p>
+            </div>
+
+            <div class="card" style="text-align: left;">
+                <div class="stat-icon" style="margin-bottom: 1rem;">📚</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Notes Upload & Download</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                    Share syllabus notes, lecture slides, and past question papers with built-in instant search and direct downloads.
+                </p>
+            </div>
+
+            <div class="card" style="text-align: left;">
+                <div class="stat-icon" style="margin-bottom: 1rem;">📝</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Assignment Manager</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                    Keep track of pending submission deadlines, set priority tags, and mark assignments completed effortlessly.
+                </p>
+            </div>
+
+            <div class="card" style="text-align: left;">
+                <div class="stat-icon" style="margin-bottom: 1rem;">⏰</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Interactive Timetable</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                    Organize daily class schedules, lab sessions, and venue details in a clean responsive grid view.
+                </p>
+            </div>
+
+            <div class="card" style="text-align: left;">
+                <div class="stat-icon" style="margin-bottom: 1rem;">🤖</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Gemini AI Assistant</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                    Ask academic questions, summarize complex lecture topics, and generate quiz flashcards in seconds.
+                </p>
+            </div>
+
+            <div class="card" style="text-align: left;">
+                <div class="stat-icon" style="margin-bottom: 1rem;">👤</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Student Profile & Stats</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                    Personalized profile card showing department, semester, GPA analytics, and dark mode customization.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="margin-top: auto; padding: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted);">
+        <p>© 2026 CampusConnect AI • College Summer Project • Powered by Firebase & Gemini AI</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | CampusConnect AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">🎓</div>
+            CampusConnect AI
+        </a>
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+    </nav>
+
+    <div class="auth-container">
+        <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem; text-align: center;">Create Account 🚀</h2>
+        <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem; font-size: 0.9rem;">
+            Join CampusConnect AI to organize your academic profile
+        </p>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label class="form-label" for="regName">Full Name</label>
+                <input type="text" id="regName" class="form-input" placeholder="Alex Johnson" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="regEmail">College Email</label>
+                <input type="email" id="regEmail" class="form-input" placeholder="alex@college.edu" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="regDept">Department / Major</label>
+                <input type="text" id="regDept" class="form-input" placeholder="Computer Science & Engineering" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="regPassword">Password</label>
+                <input type="password" id="regPassword" class="form-input" placeholder="At least 6 characters" required minlength="6">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                Register Student Account
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+            Already registered? <a href="login.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Sign In here</a>
+        </p>
+    </div>
+
+    <script type="module">
+        import { auth, db, createUserWithEmailAndPassword, updateProfile, doc, setDoc } from './firebase.js';
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const dept = document.getElementById('regDept').value;
+            const password = document.getElementById('regPassword').value;
+
+            try {
+                const userCred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(userCred.user, { displayName: name });
+                await setDoc(doc(db, "students", userCred.user.uid), {
+                    fullName: name,
+                    email: email,
+                    department: dept,
+                    createdAt: new Date().toISOString()
+                });
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                console.log("Demo registration fallback");
+                localStorage.setItem('studentName', name);
+                localStorage.setItem('studentDept', dept);
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

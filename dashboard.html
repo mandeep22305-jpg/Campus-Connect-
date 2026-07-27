@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusConnect AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">🎓</div>
+            CampusConnect AI
+        </a>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <button id="themeToggle" class="theme-toggle">🌙</button>
+            <button id="logoutBtn" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" data-tab="overview">
+                    <span>📊</span> Overview
+                </li>
+                <li class="sidebar-item" data-tab="attendance">
+                    <span>📈</span> Attendance Tracker
+                </li>
+                <li class="sidebar-item" data-tab="notes">
+                    <span>📚</span> Notes & Study Materials
+                </li>
+                <li class="sidebar-item" data-tab="assignments">
+                    <span>📝</span> Assignments
+                </li>
+                <li class="sidebar-item" data-tab="timetable">
+                    <span>⏰</span> Class Timetable
+                </li>
+                <li class="sidebar-item" data-tab="profile">
+                    <span>👤</span> Student Profile
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- 1. OVERVIEW SECTION -->
+            <section id="overviewSection" class="dashboard-section">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 1.8rem; font-weight: 800;">Welcome back, Alex! 👋</h1>
+                    <p style="color: var(--text-muted);">Computer Science & Engineering • 6th Semester</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div>
+                            <div class="stat-value">84%</div>
+                            <div class="stat-label">Overall Attendance</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Pending Assignments</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Downloaded Notes</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div>
+                            <div class="stat-value">3.88</div>
+                            <div class="stat-label">Current GPA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🤖 AI Today Summary</h3>
+                    </div>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        You have 2 classes scheduled today (Machine Learning at 10:00 AM, Cloud Computing Lab at 2:00 PM). Your Machine Learning Assignment is due in 2 days. Attendance is currently above the 75% threshold!
+                    </p>
+                </div>
+            </section>
+
+            <!-- 2. ATTENDANCE SECTION -->
+            <section id="attendanceSection" class="dashboard-section hidden">
+                <h2 style="margin-bottom: 1.5rem;">Attendance Tracker</h2>
+                <div class="card">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+                                <th style="padding: 1rem;">Subject</th>
+                                <th style="padding: 1rem;">Attended</th>
+                                <th style="padding: 1rem;">Total</th>
+                                <th style="padding: 1rem;">Percentage</th>
+                                <th style="padding: 1rem;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-subject-row="cs601" style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 1rem; font-weight: 600;">Machine Learning</td>
+                                <td class="attended-classes" style="padding: 1rem;">21</td>
+                                <td class="total-classes" style="padding: 1rem;">24</td>
+                                <td class="percent" style="padding: 1rem; color: #10B981; font-weight: 700;">88%</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-secondary mark-present" data-subject="cs601" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">+ Present</button>
+                                    <button class="btn btn-outline mark-absent" data-subject="cs601" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">- Absent</button>
+                                </td>
+                            </tr>
+                            <tr data-subject-row="cs602" style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 1rem; font-weight: 600;">Cloud Computing</td>
+                                <td class="attended-classes" style="padding: 1rem;">15</td>
+                                <td class="total-classes" style="padding: 1rem;">20</td>
+                                <td class="percent" style="padding: 1rem; color: #F59E0B; font-weight: 700;">75%</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-secondary mark-present" data-subject="cs602" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">+ Present</button>
+                                    <button class="btn btn-outline mark-absent" data-subject="cs602" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">- Absent</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. NOTES SECTION -->
+            <section id="notesSection" class="dashboard-section hidden">
+                <h2 style="margin-bottom: 1.5rem;">Notes Upload & Download</h2>
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>Upload New Note</h3>
+                    <form id="notesForm" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; margin-top: 1rem;">
+                        <input type="text" id="noteTitle" class="form-input" placeholder="Note Title (e.g., Unit 3 Neural Nets)" required>
+                        <input type="text" id="noteSubject" class="form-input" placeholder="Subject Name" required>
+                        <button type="submit" class="btn btn-primary">Upload PDF</button>
+                    </form>
+                </div>
+
+                <div id="notesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+                    <div class="card">
+                        <h3>📄 ML Convolutional Nets PDF</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Subject: Machine Learning</p>
+                        <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;">📥 Download PDF</button>
+                    </div>
+                    <div class="card">
+                        <h3>📄 AWS Architecture Diagram</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Subject: Cloud Computing</p>
+                        <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;">📥 Download PDF</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ASSIGNMENTS SECTION -->
+            <section id="assignmentsSection" class="dashboard-section hidden">
+                <h2 style="margin-bottom: 1.5rem;">Assignment Manager</h2>
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>Add Assignment</h3>
+                    <form id="assignmentForm" style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; margin-top: 1rem;">
+                        <input type="text" id="assignTitle" class="form-input" placeholder="Assignment Title" required>
+                        <input type="text" id="assignSubject" class="form-input" placeholder="Subject" required>
+                        <input type="date" id="assignDate" class="form-input" required>
+                        <button type="submit" class="btn btn-primary">Add Task</button>
+                    </form>
+                </div>
+
+                <div id="assignmentList">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4 style="margin-bottom: 0.25rem;">Build Neural Network Classifier</h4>
+                                <p style="color: var(--text-muted); font-size: 0.85rem;">Machine Learning • Due: July 30, 2026</p>
+                            </div>
+                            <span style="background: rgba(245, 158, 11, 0.15); color: var(--accent); padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. TIMETABLE SECTION -->
+            <section id="timetableSection" class="dashboard-section hidden">
+                <h2 style="margin-bottom: 1.5rem;">Weekly Timetable</h2>
+                <div class="timetable-grid">
+                    <div class="time-slot">
+                        <div class="time-slot-header">Monday</div>
+                        <p style="font-weight: 600; font-size: 0.9rem;">10:00 AM - ML Lecture</p>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Room 302</p>
+                    </div>
+                    <div class="time-slot">
+                        <div class="time-slot-header">Tuesday</div>
+                        <p style="font-weight: 600; font-size: 0.9rem;">11:30 AM - Cloud Lab</p>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Lab 5</p>
+                    </div>
+                    <div class="time-slot">
+                        <div class="time-slot-header">Wednesday</div>
+                        <p style="font-weight: 600; font-size: 0.9rem;">02:00 PM - Software Engg</p>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Room 108</p>
+                    </div>
+                    <div class="time-slot">
+                        <div class="time-slot-header">Thursday</div>
+                        <p style="font-weight: 600; font-size: 0.9rem;">09:00 AM - DBMS</p>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Room 204</p>
+                    </div>
+                    <div class="time-slot">
+                        <div class="time-slot-header">Friday</div>
+                        <p style="font-weight: 600; font-size: 0.9rem;">03:00 PM - AI Project Seminar</p>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Auditorium</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. PROFILE SECTION -->
+            <section id="profileSection" class="dashboard-section hidden">
+                <h2 style="margin-bottom: 1.5rem;">Student Profile</h2>
+                <div class="card" style="max-width: 600px;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 800;">
+                            AJ
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.4rem;">Alex Johnson</h3>
+                            <p style="color: var(--text-muted);">alex.johnson@college.edu</p>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label class="form-label">Department</label>
+                            <input type="text" class="form-input" value="Computer Science & Engg" readonly>
+                        </div>
+                        <div>
+                            <label class="form-label">Semester</label>
+                            <input type="text" class="form-input" value="6th Semester" readonly>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

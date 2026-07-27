@@ -1,0 +1,6 @@
+{
+  "name": "CampusConnect AI",
+  "description": "CampusConnect AI - College Summer Project with Dashboard, Attendance, Notes, Assignments, Timetable, Profile & AI Study Helper.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
